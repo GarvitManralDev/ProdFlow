@@ -1,0 +1,19 @@
+# Java
+target/
+*.class
+.idea/
+*.iml
+# Node
+node_modules/
+dist/
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+# Local
+.env
+.env.*
+.DS_Store
