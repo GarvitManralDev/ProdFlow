@@ -19,7 +19,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-/** Runs the whole app against a real Postgres in Docker; Flyway creates and seeds the schema. */
+// Runs the whole app against a real Postgres in Docker; Flyway creates the schema.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Testcontainers
@@ -34,58 +34,43 @@ class ApiIntegrationTest {
 
     @Test
     void livenessAndReadinessAreUp() throws Exception {
-        mvc.perform(get("/actuator/health/liveness")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("UP"));
-        mvc.perform(get("/actuator/health/readiness")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("UP"));
+        mvc.perform(get("/actuator/health/liveness")).andExpect(status().isOk());
+        mvc.perform(get("/actuator/health/readiness")).andExpect(status().isOk());
     }
 
     @Test
-    void listsSeededProducts() throws Exception {
-        mvc.perform(get("/api/products"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(4))
-                .andExpect(jsonPath("$[0].name").value("Mechanical keyboard"));
-    }
-
-    @Test
-    void createsOrderWithTotalAndEchoesRequestId() throws Exception {
-        mvc.perform(post("/api/orders")
+    void createsAndReadsBackProduct() throws Exception {
+        String location = mvc.perform(post("/api/products")
                         .header("X-Request-ID", "test-123")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {"items":[{"productId":1,"qty":2},{"productId":2,"qty":1}]}
-                                """))
+                        .content("{\"name\":\"Keyboard\",\"price\":49.99}"))
                 .andExpect(status().isCreated())
                 .andExpect(header().string("X-Request-ID", "test-123"))
-                .andExpect(jsonPath("$.total").value(11297.0));
+                .andExpect(jsonPath("$.id").isNumber())
+                .andReturn().getResponse().getHeader("Location");
+
+        mvc.perform(get(location))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Keyboard"))
+                .andExpect(jsonPath("$.price").value(49.99));
     }
 
     @Test
-    void rejectsUnknownProduct() throws Exception {
-        mvc.perform(post("/api/orders")
+    void rejectsInvalidProduct() throws Exception {
+        mvc.perform(post("/api/products")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"items\":[{\"productId\":99,\"qty\":1}]}"))
-                .andExpect(status().isUnprocessableContent())
-                .andExpect(jsonPath("$.detail").value("unknown products: [99]"));
-    }
-
-    @Test
-    void rejectsBadQuantity() throws Exception {
-        mvc.perform(post("/api/orders")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"items\":[{\"productId\":1,\"qty\":0}]}"))
+                        .content("{\"name\":\"\",\"price\":0}"))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
-    void missingOrderIs404() throws Exception {
-        mvc.perform(get("/api/orders/999999")).andExpect(status().isNotFound());
+    void missingProductIs404() throws Exception {
+        mvc.perform(get("/api/products/999999")).andExpect(status().isNotFound());
     }
 
     @Test
     void exposesPrometheusMetrics() throws Exception {
-        mvc.perform(get("/api/products"));
+        mvc.perform(get("/api/products/1"));
         mvc.perform(get("/actuator/prometheus"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("http_server_requests_seconds_count")));

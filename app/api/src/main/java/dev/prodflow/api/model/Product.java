@@ -1,12 +1,18 @@
-package dev.prodflow.api.product;
+package dev.prodflow.api.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "products")
 public class Product {
@@ -16,21 +22,10 @@ public class Product {
     private Long id;
 
     private String name;
-
     private BigDecimal price;
 
-    protected Product() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public BigDecimal getPrice() {
-        return price;
+    public Product(String name, BigDecimal price) {
+        this.name = name;
+        this.price = price;
     }
 }
