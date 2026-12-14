@@ -1,0 +1,15 @@
+.env
+.env.*
+*.pem
+*.key
+# target/ is rebuilt inside the build stage. A local copy would only slow the build down.
+target/
+.git/
+.gitignore
+# IDE AND OS FILES
+.idea/
+*.iml
+.vscode/
+.DS_Store
+**/*.log
+*.md

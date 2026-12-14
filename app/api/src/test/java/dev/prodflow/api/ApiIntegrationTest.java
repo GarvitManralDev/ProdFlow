@@ -41,11 +41,11 @@ class ApiIntegrationTest {
     @Test
     void createsAndReadsBackProduct() throws Exception {
         String location = mvc.perform(post("/api/products")
-                        .header("X-Request-ID", "test-123")
+                        .header("X-Request-ID", "0123456789abcdef0123456789abcdef")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"Keyboard\",\"price\":49.99}"))
                 .andExpect(status().isCreated())
-                .andExpect(header().string("X-Request-ID", "test-123"))
+                .andExpect(header().string("X-Request-ID", "0123456789abcdef0123456789abcdef"))
                 .andExpect(jsonPath("$.id").isNumber())
                 .andReturn().getResponse().getHeader("Location");
 
