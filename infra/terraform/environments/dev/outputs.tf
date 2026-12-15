@@ -12,3 +12,8 @@ output "db_secret_name" {
     description = "Secrets Manager name of this environment's DB secret"
     value = module.prodflow.db_secret_name
 }
+
+output "vpc_id" {
+    description = "VPC ID"
+    value = module.prodflow.vpc_id
+}

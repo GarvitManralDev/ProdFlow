@@ -27,3 +27,14 @@ variable "github_repo" {
     type = string
     description = "GitHub repository allowed to assume the CI role (case-sensitive)"
 }
+
+
+variable "vpc_cidr" {
+    type = string
+    description = "VPC CIDR block, e.g. 10.20.0.0/16"
+}
+
+variable "azs" {
+    type = list(string)
+    description = "Availability zones for the VPC"
+}
