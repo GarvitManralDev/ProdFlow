@@ -17,10 +17,11 @@ terraform{
 }
 
 provider "aws" {
-    region = "ap-south-1"
+    region = var.aws_region
+    allowed_account_ids = [var.account_id]
     default_tags {
         tags = {
-            project = "prodflow"
+            project = var.project
             owner = var.github_owner 
             managed_by = "terraform"
         }

@@ -1,6 +1,6 @@
 resource "aws_ecr_repository" "services" {
-    for_each = toset(["api", "web"])
-    name = "prodflow/${each.key}"
+    for_each = toset(var.ecr_repositories)
+    name = "${var.project}/${each.key}"
     image_tag_mutability = "IMMUTABLE"
     image_scanning_configuration {
         scan_on_push = true
