@@ -1,6 +1,5 @@
-resource "aws_ecr_repository" "services" {
-    for_each = toset(var.ecr_repositories)
-    name = "${var.project}/${each.key}"
+resource "aws_ecr_repository" "repository" {
+    name = var.repository_name
     image_tag_mutability = "IMMUTABLE"
     image_scanning_configuration {
         scan_on_push = true
@@ -8,7 +7,6 @@ resource "aws_ecr_repository" "services" {
 }
 
 resource "aws_ecr_lifecycle_policy" "retention" {
-    for_each = aws_ecr_repository.services
-    repository = each.value.name
+    repository = aws_ecr_repository.repository.name
     policy = file("${path.module}/policies/ecr-lifecycle.json")
 }
