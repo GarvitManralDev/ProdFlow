@@ -30,3 +30,8 @@ output "kubeconfig_command" {
     description = "Run this to point kubectl at the cluster"
     value = "aws eks update-kubeconfig --region ${var.aws_region} --name ${module.eks.cluster_name}"
 }
+
+output "rds_endpoint" {
+    description = "Database hostname"
+    value = module.rds.endpoint
+}

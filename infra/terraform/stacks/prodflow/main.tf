@@ -49,3 +49,13 @@ module "eks" {
     min_size = var.node_min_size
     max_size = var.node_max_size
 }
+
+module "rds" {
+    source = "../../modules/rds"
+    name = "${var.project}-${var.environment}"
+    vpc_id = module.vpc.vpc_id
+    subnet_ids = module.vpc.private_subnet_ids
+    allowed_security_group_ids = [module.eks.cluster_security_group_id]
+    db_secret_name = module.secrets.secret_name          # this environment's own secret
+    instance_class = var.db_instance_class
+}

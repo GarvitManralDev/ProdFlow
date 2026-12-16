@@ -27,3 +27,8 @@ output "kubeconfig_command" {
     description = "Run this to point kubectl at the cluster"
     value = module.prodflow.kubeconfig_command
 }
+
+output "rds_endpoint" {
+    description = "Database hostname"
+    value = module.prodflow.rds_endpoint
+}

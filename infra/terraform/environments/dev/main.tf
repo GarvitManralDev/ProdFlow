@@ -16,4 +16,6 @@ module "prodflow" {
     node_desired_size = var.node_desired_size
     node_min_size = var.node_min_size
     node_max_size = var.node_max_size
+
+    db_instance_class = var.db_instance_class
 }

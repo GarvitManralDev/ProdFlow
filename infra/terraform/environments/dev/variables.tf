@@ -69,3 +69,9 @@ variable "node_max_size" {
     type = number
     description = "Most nodes"
 }
+
+
+variable "db_instance_class" {
+    type = string
+    description = "RDS instance size"
+}

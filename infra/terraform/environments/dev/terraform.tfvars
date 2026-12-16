@@ -14,3 +14,5 @@ node_instance_types = ["t3.medium", "t3a.medium"]    # two types = more spot poo
 node_desired_size   = 2
 node_min_size       = 1
 node_max_size       = 4
+
+db_instance_class = "db.t4g.micro"
