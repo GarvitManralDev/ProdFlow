@@ -17,3 +17,13 @@ output "vpc_id" {
     description = "VPC ID"
     value = module.prodflow.vpc_id
 }
+
+output "cluster_name" {
+    description = "EKS cluster name"
+    value = module.prodflow.cluster_name
+}
+
+output "kubeconfig_command" {
+    description = "Run this to point kubectl at the cluster"
+    value = module.prodflow.kubeconfig_command
+}

@@ -20,3 +20,13 @@ output "vpc_id" {
     description = "VPC ID"
     value = module.vpc.vpc_id
 }
+
+output "cluster_name" {
+    description = "EKS cluster name"
+    value = module.eks.cluster_name
+}
+
+output "kubeconfig_command" {
+    description = "Run this to point kubectl at the cluster"
+    value = "aws eks update-kubeconfig --region ${var.aws_region} --name ${module.eks.cluster_name}"
+}

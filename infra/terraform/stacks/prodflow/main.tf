@@ -37,3 +37,15 @@ module "vpc" {
     cidr = var.vpc_cidr
     azs = var.azs
 }
+
+module "eks" {
+    source = "../../modules/eks"
+    name = "${var.project}-${var.environment}"
+    kubernetes_version = var.kubernetes_version
+    subnet_ids = module.vpc.private_subnet_ids
+    capacity_type = var.node_capacity_type
+    instance_types = var.node_instance_types
+    desired_size = var.node_desired_size
+    min_size = var.node_min_size
+    max_size = var.node_max_size
+}

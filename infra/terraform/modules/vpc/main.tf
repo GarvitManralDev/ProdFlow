@@ -1,5 +1,6 @@
 resource "aws_vpc" "network" {
     cidr_block = var.cidr
+    enable_dns_hostnames = true                 # required by EKS: nodes register by DNS name, private API endpoint
     tags = {Name = var.name}
 }
 
@@ -14,7 +15,10 @@ resource "aws_subnet" "public" {
     vpc_id = aws_vpc.network.id
     cidr_block = cidrsubnet(var.cidr, 8, count.index)
     availability_zone = var.azs[count.index]
-    tags = {Name = "${var.name}-public-${var.azs[count.index]}"}
+    tags = {
+        Name = "${var.name}-public-${var.azs[count.index]}"
+        "kubernetes.io/role/elb" = "1"          # the load balancer controller puts internet-facing ALBs here (step 6)
+    }
 }
 
 resource "aws_subnet" "private" {
