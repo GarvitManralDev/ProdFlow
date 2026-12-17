@@ -73,7 +73,7 @@ resource "aws_eks_node_group" "nodes" {
 # ---------- add-ons ----------
 
 resource "aws_eks_addon" "addons" {
-    for_each = toset(["vpc-cni", "coredns", "kube-proxy", "eks-pod-identity-agent"])
+    for_each = toset(["vpc-cni", "coredns", "kube-proxy", "eks-pod-identity-agent", "metrics-server"])   # metrics-server: CPU numbers for the autoscaler (6.6)
     cluster_name = aws_eks_cluster.cluster.name
     addon_name = each.key
     # NetworkPolicy enforcement in the VPC CNI (used in step 12)

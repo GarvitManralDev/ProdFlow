@@ -1,4 +1,4 @@
-# Runs the database migrations once, before the api pods start (step 6.3).
+# Runs the database migrations once, before the api pods start.
 apiVersion: batch/v1
 kind: Job
 metadata:
