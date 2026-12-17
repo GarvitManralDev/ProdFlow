@@ -1,0 +1,24 @@
+# Runs the database migrations once, before the api pods start (step 6.3).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: api-migrate
+  namespace: prodflow
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          # TODO: replace <api-digest> with the digest of the latest api image in ECR
+          #       (each session's CI build makes a new one): ECR → prodflow/api → Image digest
+          image: 528757820873.dkr.ecr.ap-south-1.amazonaws.com/prodflow/api@sha256:<api-digest>
+          args: ["--spring.main.web-application-type=none"]   # no web server: migrate and exit
+          env:
+            - name: FLYWAY_ENABLED
+              value: "true"
+          envFrom:
+            - configMapRef:
+                name: api-config    # DB_HOST, DB_NAME
+            - secretRef:
+                name: api-db        # DB_USER, DB_PASSWORD

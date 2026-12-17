@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: prodflow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          # TODO: replace <web-digest> with the digest of the latest web image in ECR
+          #       (each session's CI build makes a new one): ECR → prodflow/web → Image digest
+          image: 528757820873.dkr.ecr.ap-south-1.amazonaws.com/prodflow/web@sha256:<web-digest>
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /                 # nginx serves the React app
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: prodflow
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 8080

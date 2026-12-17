@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: prodflow
+data:
+  # TODO: replace with the real RDS address after the first apply: terraform output -raw rds_endpoint
+  #       (paste once: it stays the same every session)
+  DB_HOST: prodflow-dev.xxxxxxxxxxxx.ap-south-1.rds.amazonaws.com
+  DB_NAME: prodflow
