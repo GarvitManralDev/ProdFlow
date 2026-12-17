@@ -35,3 +35,13 @@ output "rds_endpoint" {
     description = "Database hostname"
     value = module.rds.endpoint
 }
+
+output "cluster_endpoint" {
+    description = "Kubernetes API endpoint"
+    value = module.eks.cluster_endpoint
+}
+
+output "cluster_certificate_authority" {
+    description = "Cluster CA certificate (base64)"
+    value = module.eks.cluster_certificate_authority
+}

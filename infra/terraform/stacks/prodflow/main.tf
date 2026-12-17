@@ -59,3 +59,18 @@ module "rds" {
     db_secret_name = module.secrets.secret_name          # this environment's own secret
     instance_class = var.db_instance_class
 }
+
+module "eks_addons_iam" {
+    source = "../../modules/eks-addons-iam"
+    name = "${var.project}-${var.environment}"
+    cluster_name = module.eks.cluster_name
+}
+
+module "alb_controller" {
+    source = "../../modules/alb-controller"
+    cluster_name = module.eks.cluster_name
+    vpc_id = module.vpc.vpc_id
+    aws_region = var.aws_region
+    chart_version = "3.8.0"            # controller v3.8.0, same as policies/aws-load-balancer-controller.json
+    depends_on = [module.eks, module.eks_addons_iam]   # needs running nodes and its IAM role first
+}
